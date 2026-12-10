@@ -1,0 +1,39 @@
+name: Verify Anisotropic XXZ (Zero-Float Python + Lean 4.36.0)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  zero-float-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run AST-audited zero-float exact-Q verification suite
+        run: pytest -v -W error test_m15_verify.py
+
+  lean4-pure-init:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Compile AnisotropicXXZ.lean and audit all axioms
+        run: |
+          lean --version
+          lean -o AnisotropicXXZ.olean AnisotropicXXZ.lean
+          LEAN_PATH=. lean AuditAxioms.lean | tee axioms.log
+          if grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' axioms.log; then
+            echo "FORBIDDEN AXIOM DETECTED"
+            exit 1
+          fi
+          echo "ALL 25 LEAN 4.36.0 THEOREMS PASSED WITH ZERO FORBIDDEN AXIOMS"

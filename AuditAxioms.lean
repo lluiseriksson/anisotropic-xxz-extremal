@@ -1,0 +1,27 @@
+import AnisotropicXXZ
+
+#print axioms AnisotropicXXZ.branch_M_dual_degeneracy
+#print axioms AnisotropicXXZ.branch_LM_tangency_square
+#print axioms AnisotropicXXZ.branch_MR_tangency_square
+#print axioms AnisotropicXXZ.branch_M_gain_sos
+#print axioms AnisotropicXXZ.int_sq_nonneg
+#print axioms AnisotropicXXZ.branch_M_gain_nonneg
+#print axioms AnisotropicXXZ.branch_L_gain_identity
+#print axioms AnisotropicXXZ.branch_R_gain_identity
+#print axioms AnisotropicXXZ.critical_bifurcation_identity
+#print axioms AnisotropicXXZ.critical_bifurcation_heisenberg_collapse
+#print axioms AnisotropicXXZ.critical_bifurcation_xy_endpoint
+#print axioms AnisotropicXXZ.branch_R_strict_positivity
+#print axioms AnisotropicXXZ.star_monogamy_continuity_at_heisenberg
+#print axioms AnisotropicXXZ.clique_K3_kink_exact
+#print axioms AnisotropicXXZ.clique_odd_K2k1_identity
+#print axioms AnisotropicXXZ.triangle_at_most_two_excess
+#print axioms AnisotropicXXZ.edmonds_odd_set_four_fifths
+#print axioms AnisotropicXXZ.edmonds_odd_set_two_thirds
+#print axioms AnisotropicXXZ.axial_z_anti_gain_identity
+#print axioms AnisotropicXXZ.axial_z_par_gain_identity
+#print axioms AnisotropicXXZ.shifted_psd_ratio_monotone
+#print axioms AnisotropicXXZ.pythagorean_radii_exact
+#print axioms AnisotropicXXZ.star_block_discriminant_identity
+#print axioms AnisotropicXXZ.bell_triangle_exact_sum
+#print axioms AnisotropicXXZ.certified_beats_product_ceiling
