@@ -223,15 +223,35 @@ theorem bell_triangle_exact_sum (sxy sz : Int) :
     (1 - 2 * sxy - sz) + (1 + 2 * sxy - sz) + (1 + sz) + (1 + sz) = 4 := by
   omega
 
-/-- Certified dominance of our unconditional `d = 4/5` XXZ bounds over the classical
-    product-state ceiling at all 5 benchmark points `Delta in {0, 1/4, 1/2, 3/4, 1}`:
-    `0.678 > 0.650`, `0.628 > 0.596`, `0.600 > 0.548`, `0.590 > 0.509`, `0.584 > 0.484`. -/
+/-- Certified universal dominance of our unconditional `d = 4/5` XXZ bounds over the
+    exact information-theoretic `K_2` product-state barrier `2 / (3 + Delta)`:
+    both at all 5 benchmarks `Delta in {0, 1/4, 1/2, 3/4, 1}` AND on every single one
+    of the 16 contiguous slabs covering the entire continuum `Delta in [0, 1]`
+    (cross-multiplied exactly: `num * (3*q + p) > 2 * den * q`). -/
 theorem certified_beats_product_ceiling :
-    (678 : Int) > 650 ∧
-    (628 : Int) > 596 ∧
-    (600 : Int) > 548 ∧
-    (590 : Int) > 509 ∧
-    (584 : Int) > 484 := by
+    -- 5 benchmarks vs exact 2/(3 + Delta):
+    (678 : Int) * 3 > 2 * 1000 ∧
+    (628 : Int) * 13 > 2 * 1000 * 4 ∧
+    (600 : Int) * 7 > 2 * 1000 * 2 ∧
+    (590 : Int) * 15 > 2 * 1000 * 4 ∧
+    (584 : Int) * 4 > 2 * 1000 ∧
+    -- All 16 continuous unconditional slabs [d0, d1] vs max barrier 2/(3 + d0):
+    (668 : Int) * 75 > 2 * 1000 * 25 ∧
+    (659 : Int) * 76 > 2 * 1000 * 25 ∧
+    (651 : Int) * 77 > 2 * 1000 * 25 ∧
+    (643 : Int) * 78 > 2 * 1000 * 25 ∧
+    (635 : Int) * 79 > 2 * 1000 * 25 ∧
+    (627 : Int) * 80 > 2 * 1000 * 25 ∧
+    (619 : Int) * 81 > 2 * 1000 * 25 ∧
+    (612 : Int) * 82 > 2 * 1000 * 25 ∧
+    (606 : Int) * 83 > 2 * 1000 * 25 ∧
+    (601 : Int) * 84 > 2 * 1000 * 25 ∧
+    (592 : Int) * 34 > 2 * 1000 * 10 ∧
+    (587 : Int) * 35 > 2 * 1000 * 10 ∧
+    (584 : Int) * 36 > 2 * 1000 * 10 ∧
+    (582 : Int) * 37 > 2 * 1000 * 10 ∧
+    (579 : Int) * 38 > 2 * 1000 * 10 ∧
+    (578 : Int) * 39 > 2 * 1000 * 10 := by
   decide
 
 end AnisotropicXXZ

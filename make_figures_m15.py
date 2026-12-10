@@ -207,38 +207,50 @@ def product_ratio_exact(Delta):
 def make_fig2():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.35), constrained_layout=True)
 
-    # Exact zero-float certified slabs (matching verify_m15_zero_float.py verbatim!)
+    # Exact zero-float certified 16 slabs (matching verify_m15_zero_float.py verbatim!)
     slabs_45 = [
-        (0.0, 0.1, 24/25, 0.00, 0.650),
-        (0.1, 0.2, 24/25, 0.00, 0.631),
-        (0.2, 0.3, 24/25, 0.00, 0.613),
-        (0.3, 0.4, 24/25, 0.18, 0.600),
-        (0.4, 0.5, 24/25, 0.28, 0.592),
-        (0.5, 0.6, 35/37, 0.35, 0.587),
-        (0.6, 0.7, 35/37, 0.38, 0.584),
-        (0.7, 0.8, 12/13, 0.40, 0.582),
-        (0.8, 0.9, 12/13, 0.41, 0.579),
-        (0.9, 1.0, 77/85, 0.42, 0.578),
+        (0.00, 0.04, 24/25, 0.00, 0.668),
+        (0.04, 0.08, 24/25, 0.00, 0.659),
+        (0.08, 0.12, 24/25, 0.00, 0.651),
+        (0.12, 0.16, 24/25, 0.00, 0.643),
+        (0.16, 0.20, 24/25, 0.00, 0.635),
+        (0.20, 0.24, 24/25, 0.00, 0.627),
+        (0.24, 0.28, 24/25, 0.00, 0.619),
+        (0.28, 0.32, 24/25, 0.06, 0.612),
+        (0.32, 0.36, 24/25, 0.14, 0.606),
+        (0.36, 0.40, 24/25, 0.22, 0.601),
+        (0.40, 0.50, 24/25, 0.28, 0.592),
+        (0.50, 0.60, 35/37, 0.35, 0.587),
+        (0.60, 0.70, 35/37, 0.38, 0.584),
+        (0.70, 0.80, 12/13, 0.40, 0.582),
+        (0.80, 0.90, 12/13, 0.41, 0.579),
+        (0.90, 1.00, 77/85, 0.42, 0.578),
     ]
     slabs_10 = [
-        (0.0, 0.1, 260/269, 0.00, 0.656),
-        (0.1, 0.2, 260/269, 0.00, 0.637),
-        (0.2, 0.3, 24/25,   0.00, 0.619),
-        (0.3, 0.4, 24/25,   0.16, 0.606),
-        (0.4, 0.5, 260/269, 0.28, 0.599),
-        (0.5, 0.6, 24/25,   0.34, 0.595),
-        (0.6, 0.7, 35/37,   0.37, 0.594),
-        (0.7, 0.8, 35/37,   0.38, 0.590),
-        (0.8, 0.9, 12/13,   0.39, 0.589),
-        (0.9, 1.0, 12/13,   0.40, 0.588),
+        (0.00, 0.04, 260/269, 0.00, 0.674),
+        (0.04, 0.08, 260/269, 0.00, 0.665),
+        (0.08, 0.12, 260/269, 0.00, 0.657),
+        (0.12, 0.16, 260/269, 0.00, 0.649),
+        (0.16, 0.20, 260/269, 0.00, 0.641),
+        (0.20, 0.24, 24/25,   0.00, 0.633),
+        (0.24, 0.28, 24/25,   0.00, 0.625),
+        (0.28, 0.32, 24/25,   0.04, 0.618),
+        (0.32, 0.36, 24/25,   0.12, 0.612),
+        (0.36, 0.40, 24/25,   0.20, 0.607),
+        (0.40, 0.50, 260/269, 0.28, 0.599),
+        (0.50, 0.60, 24/25,   0.34, 0.595),
+        (0.60, 0.70, 35/37,   0.37, 0.594),
+        (0.70, 0.80, 35/37,   0.38, 0.590),
+        (0.80, 0.90, 12/13,   0.39, 0.589),
+        (0.90, 1.00, 12/13,   0.40, 0.588),
     ]
     bench_D = [0.0, 0.25, 0.5, 0.75, 1.0]
     bench_45 = [0.678, 0.628, 0.600, 0.590, 0.584]
     bench_10 = [0.684, 0.634, 0.608, 0.600, 0.595]
 
-    # Product-state curve across Delta in [0, 1]
-    D_prod = np.linspace(0.0, 1.0, 21)
-    y_prod = np.array([product_ratio_exact(float(d)) for d in D_prod])
+    # Exact universal K_2 product-state barrier 2/(3 + Delta) across Delta in [0, 1]
+    D_bar = np.linspace(0.0, 1.0, 401)
+    y_bar = 2.0 / (3.0 + D_bar)
 
     # Build step arrays for slabs
     def step_xy(slabs):
@@ -251,47 +263,45 @@ def make_fig2():
     x45, y45 = step_xy(slabs_45)
     x10, y10 = step_xy(slabs_10)
 
-    # Interpolate product curve on step x's for shading
-    y_prod_on_x45 = np.interp(x45, D_prod, y_prod)
-    ax1.fill_between(x45, y_prod_on_x45, y45, color="#1B365D", alpha=0.11,
-                     label="Certified quantum advantage ($d=\\frac{4}{5}$ vs. product)")
+    y_bar_on_x45 = 2.0 / (3.0 + x45)
+    ax1.fill_between(x45, y_bar_on_x45, y45, color="#1B365D", alpha=0.13,
+                     label=r"Universal barrier break ($d=\frac{4}{5} > \frac{2}{3+\Delta}$)")
 
-    ax1.plot(D_prod, y_prod, color="#475569", lw=1.8, ls="--",
-             label=r"Optimal product-state ceiling $\alpha_{\mathrm{prod}}(\Delta)$")
+    ax1.plot(D_bar, y_bar, color="#475569", lw=1.9, ls="--",
+             label=r"Universal $K_2$ product barrier $\frac{2}{3+\Delta}$")
     ax1.plot(x45, y45, color="#1B365D", lw=2.0,
-             label=r"Continuous slabs ($d=\frac{4}{5}$, unconditional, $\geq 0.578$)")
-    ax1.plot(x10, y10, color="#B22222", lw=2.0,
-             label=r"Continuous slabs ($d=1$, full polytope, $\geq 0.588$)")
+             label=r"16 continuous slabs ($d=\frac{4}{5}$, uncond., $\geq 0.578$)")
+    ax1.plot(x10, y10, color="#B22222", lw=1.9,
+             label=r"16 continuous slabs ($d=1$, cond., $\geq 0.588$)")
 
-    ax1.scatter(bench_D, bench_45, s=46, marker="s", color="#1B365D", zorder=6,
+    ax1.scatter(bench_D, bench_45, s=44, marker="s", color="#1B365D", zorder=6,
                 edgecolor="white", lw=0.7, label=r"Exact benchmarks ($d=\frac{4}{5}$)")
-    ax1.scatter(bench_D, bench_10, s=50, marker="o", color="#B22222", zorder=6,
+    ax1.scatter(bench_D, bench_10, s=48, marker="o", color="#B22222", zorder=6,
                 edgecolor="white", lw=0.7, label=r"Exact benchmarks ($d=1$)")
 
-    # Annotate key gains
     ax1.annotate(
-        r"$+0.100$ over product" + "\n" + r"at $\Delta=1$",
-        xy=(1.0, 0.584), xytext=(0.66, 0.525),
-        fontsize=8.3, color="#1B365D", fontweight="bold",
+        r"$+0.084$ above $\frac{1}{2}$" + "\n" + r"product ceiling at $\Delta=1$",
+        xy=(1.0, 0.584), xytext=(0.61, 0.532),
+        fontsize=8.2, color="#1B365D", fontweight="bold",
         arrowprops=dict(arrowstyle="->", color="#1B365D", lw=1.0),
-        bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#1B365D", alpha=0.92, lw=0.6),
+        bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#1B365D", alpha=0.93, lw=0.6),
     )
     ax1.annotate(
-        r"XY: $0.684$ ($d=1$), $0.678$ ($d=\frac{4}{5}$)",
-        xy=(0.0, 0.684), xytext=(0.14, 0.688),
-        fontsize=8.2, color="#8B1A1A",
+        r"XY: $0.684$ ($d=1$), $0.678$ ($d=\frac{4}{5}$) $> \frac{2}{3}$",
+        xy=(0.0, 0.684), xytext=(0.13, 0.692),
+        fontsize=8.1, color="#8B1A1A",
         arrowprops=dict(arrowstyle="->", color="#8B1A1A", lw=0.9),
     )
 
     ax1.set_xlim(-0.03, 1.04)
-    ax1.set_ylim(0.46, 0.715)
+    ax1.set_ylim(0.48, 0.718)
     ax1.set_xlabel(r"Anisotropy parameter $\Delta \in [0, 1]$")
     ax1.set_ylabel(r"Certified approximation ratio $\alpha(\Delta)$")
-    ax1.set_title(r"(a) Certified Continuous-in-$\Delta$ XXZ Approximation Curves")
+    ax1.set_title(r"(a) Universal Breaking of $\frac{2}{3+\Delta}$ Across All $\Delta\in[0,1]$")
     ax1.grid(True, ls=":", lw=0.5, alpha=0.5)
-    ax1.legend(loc="lower left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=7.9)
+    ax1.legend(loc="lower left", frameon=True, framealpha=0.95, edgecolor="#CBD5E1", fontsize=7.8)
 
-    # --- Panel (b): Sharp Hybrid Z-Channel Activation lambda(Delta) & c_XY(Delta) ---
+    # --- Panel (b): Certified Two-Axis Parameter Schedule lambda(Delta) & c_XY(Delta) ---
     mids = [0.5 * (s[0] + s[1]) for s in slabs_45]
     lam45 = [s[3] for s in slabs_45]
     lam10 = [s[3] for s in slabs_10]
@@ -299,20 +309,20 @@ def make_fig2():
     cxy10 = [s[2] for s in slabs_10]
 
     ax2_r = ax2.twinx()
-    ax2.axvspan(0.0, 0.30, color="#E0F2F1", alpha=0.55)
-    ax2.axvline(0.30, color="#00796B", lw=1.2, ls="--")
-    ax2.text(0.15, 0.16, "Pure $XY$\nregime\n($\\lambda=0$)", fontsize=8.8, color="#005B4F",
+    ax2.axvspan(0.0, 0.28, color="#E0F2F1", alpha=0.55)
+    ax2.axvline(0.28, color="#00796B", lw=1.2, ls="--")
+    ax2.text(0.14, 0.16, "Pure $XY$\nschedule\n($\\lambda=0$)", fontsize=8.8, color="#005B4F",
              ha="center", va="center", fontweight="bold")
-    ax2.text(0.66, 0.45, "Two-axis hybrid ($XY + Z$)",
+    ax2.text(0.65, 0.45, "Two-axis hybrid ($XY + Z$)",
              fontsize=8.6, color="#1B365D", ha="center", va="center", fontweight="bold")
 
     l1, = ax2.step([s[0] for s in slabs_45] + [1.0], lam45 + [lam45[-1]], where="post",
                    color="#1B365D", lw=2.2, label=r"$Z$-weight $\lambda(\Delta)$ ($d=\frac{4}{5}$)")
     l2, = ax2.step([s[0] for s in slabs_10] + [1.0], lam10 + [lam10[-1]], where="post",
                    color="#B22222", lw=1.8, ls="--", label=r"$Z$-weight $\lambda(\Delta)$ ($d=1$)")
-    l3, = ax2_r.plot(mids, cxy45, "s-", color="#00796B", lw=1.6, ms=4.5,
+    l3, = ax2_r.plot(mids, cxy45, "s-", color="#00796B", lw=1.6, ms=4.2,
                      label=r"Bloch radius $c_{XY}(\Delta)$ ($d=\frac{4}{5}$)")
-    l4, = ax2_r.plot(mids, cxy10, "o:", color="#D97706", lw=1.6, ms=4.5,
+    l4, = ax2_r.plot(mids, cxy10, "o:", color="#D97706", lw=1.6, ms=4.2,
                      label=r"Bloch radius $c_{XY}(\Delta)$ ($d=1$)")
 
     ax2.set_xlim(0.0, 1.0)
@@ -321,7 +331,7 @@ def make_fig2():
     ax2.set_xlabel(r"Anisotropy parameter $\Delta \in [0, 1]$")
     ax2.set_ylabel(r"Axial $Z$-channel mixture weight $\lambda(\Delta)$", color="#1B365D")
     ax2_r.set_ylabel(r"Pythagorean planar Bloch radius $c_{XY}(\Delta)$", color="#00796B")
-    ax2.set_title(r"(b) Sharp Two-Axis Hybrid Transition at $\Delta \approx 0.30$")
+    ax2.set_title(r"(b) Certified Two-Axis Parameter Schedule Across $[0, 1]$")
     ax2.grid(True, ls=":", lw=0.5, alpha=0.5)
 
     lines = [l1, l2, l3, l4]

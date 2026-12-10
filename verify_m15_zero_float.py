@@ -564,31 +564,44 @@ BENCHMARKS = [
     (Fraction(1, 1), Fraction(1, 1), "12_13", "56_65", Fraction(40, 100), Fraction(595, 1000)),
 ]
 
-# 10 contiguous slabs covering EVERY real Delta in [0, 1] simultaneously!
+# 16 contiguous slabs covering EVERY real Delta in [0, 1] simultaneously,
+# with EVERY SINGLE SLAB strictly beating the universal K_2 product-state barrier 2/(3 + d0)!
 CONTINUOUS_SLABS_45 = [
-    (Fraction(0, 10), Fraction(1, 10), "24_25", "4_5", Fraction(0, 1), Fraction(650, 1000)),
-    (Fraction(1, 10), Fraction(2, 10), "24_25", "4_5", Fraction(0, 1), Fraction(631, 1000)),
-    (Fraction(2, 10), Fraction(3, 10), "24_25", "4_5", Fraction(0, 1), Fraction(613, 1000)),
-    (Fraction(3, 10), Fraction(4, 10), "24_25", "4_5", Fraction(18, 100), Fraction(600, 1000)),
-    (Fraction(4, 10), Fraction(5, 10), "24_25", "4_5", Fraction(28, 100), Fraction(592, 1000)),
-    (Fraction(5, 10), Fraction(6, 10), "35_37", "4_5", Fraction(35, 100), Fraction(587, 1000)),
-    (Fraction(6, 10), Fraction(7, 10), "35_37", "4_5", Fraction(38, 100), Fraction(584, 1000)),
-    (Fraction(7, 10), Fraction(8, 10), "12_13", "4_5", Fraction(40, 100), Fraction(582, 1000)),
-    (Fraction(8, 10), Fraction(9, 10), "12_13", "4_5", Fraction(41, 100), Fraction(579, 1000)),
-    (Fraction(9, 10), Fraction(10, 10), "77_85", "4_5", Fraction(42, 100), Fraction(578, 1000)),
+    (Fraction(0, 25),  Fraction(1, 25),  "24_25", "4_5", Fraction(0, 1),    Fraction(668, 1000)),
+    (Fraction(1, 25),  Fraction(2, 25),  "24_25", "4_5", Fraction(0, 1),    Fraction(659, 1000)),
+    (Fraction(2, 25),  Fraction(3, 25),  "24_25", "4_5", Fraction(0, 1),    Fraction(651, 1000)),
+    (Fraction(3, 25),  Fraction(4, 25),  "24_25", "4_5", Fraction(0, 1),    Fraction(643, 1000)),
+    (Fraction(4, 25),  Fraction(5, 25),  "24_25", "4_5", Fraction(0, 1),    Fraction(635, 1000)),
+    (Fraction(5, 25),  Fraction(6, 25),  "24_25", "4_5", Fraction(0, 1),    Fraction(627, 1000)),
+    (Fraction(6, 25),  Fraction(7, 25),  "24_25", "4_5", Fraction(0, 1),    Fraction(619, 1000)),
+    (Fraction(7, 25),  Fraction(8, 25),  "24_25", "4_5", Fraction(6, 100),  Fraction(612, 1000)),
+    (Fraction(8, 25),  Fraction(9, 25),  "24_25", "4_5", Fraction(14, 100), Fraction(606, 1000)),
+    (Fraction(9, 25),  Fraction(10, 25), "24_25", "4_5", Fraction(22, 100), Fraction(601, 1000)),
+    (Fraction(4, 10),  Fraction(5, 10),  "24_25", "4_5", Fraction(28, 100), Fraction(592, 1000)),
+    (Fraction(5, 10),  Fraction(6, 10),  "35_37", "4_5", Fraction(35, 100), Fraction(587, 1000)),
+    (Fraction(6, 10),  Fraction(7, 10),  "35_37", "4_5", Fraction(38, 100), Fraction(584, 1000)),
+    (Fraction(7, 10),  Fraction(8, 10),  "12_13", "4_5", Fraction(40, 100), Fraction(582, 1000)),
+    (Fraction(8, 10),  Fraction(9, 10),  "12_13", "4_5", Fraction(41, 100), Fraction(579, 1000)),
+    (Fraction(9, 10),  Fraction(10, 10), "77_85", "4_5", Fraction(42, 100), Fraction(578, 1000)),
 ]
 
 CONTINUOUS_SLABS_10 = [
-    (Fraction(0, 10), Fraction(1, 10), "260_269", "56_65", Fraction(0, 1), Fraction(656, 1000)),
-    (Fraction(1, 10), Fraction(2, 10), "260_269", "56_65", Fraction(0, 1), Fraction(637, 1000)),
-    (Fraction(2, 10), Fraction(3, 10), "24_25", "56_65", Fraction(0, 1), Fraction(619, 1000)),
-    (Fraction(3, 10), Fraction(4, 10), "24_25", "56_65", Fraction(16, 100), Fraction(606, 1000)),
-    (Fraction(4, 10), Fraction(5, 10), "260_269", "56_65", Fraction(28, 100), Fraction(599, 1000)),
-    (Fraction(5, 10), Fraction(6, 10), "24_25", "56_65", Fraction(34, 100), Fraction(595, 1000)),
-    (Fraction(6, 10), Fraction(7, 10), "35_37", "56_65", Fraction(37, 100), Fraction(594, 1000)),
-    (Fraction(7, 10), Fraction(8, 10), "35_37", "56_65", Fraction(38, 100), Fraction(590, 1000)),
-    (Fraction(8, 10), Fraction(9, 10), "12_13", "56_65", Fraction(39, 100), Fraction(589, 1000)),
-    (Fraction(9, 10), Fraction(10, 10), "12_13", "56_65", Fraction(40, 100), Fraction(588, 1000)),
+    (Fraction(0, 25),  Fraction(1, 25),  "260_269", "56_65", Fraction(0, 1),    Fraction(674, 1000)),
+    (Fraction(1, 25),  Fraction(2, 25),  "260_269", "56_65", Fraction(0, 1),    Fraction(665, 1000)),
+    (Fraction(2, 25),  Fraction(3, 25),  "260_269", "56_65", Fraction(0, 1),    Fraction(657, 1000)),
+    (Fraction(3, 25),  Fraction(4, 25),  "260_269", "56_65", Fraction(0, 1),    Fraction(649, 1000)),
+    (Fraction(4, 25),  Fraction(5, 25),  "260_269", "56_65", Fraction(0, 1),    Fraction(641, 1000)),
+    (Fraction(5, 25),  Fraction(6, 25),  "24_25",   "56_65", Fraction(0, 1),    Fraction(633, 1000)),
+    (Fraction(6, 25),  Fraction(7, 25),  "24_25",   "56_65", Fraction(0, 1),    Fraction(625, 1000)),
+    (Fraction(7, 25),  Fraction(8, 25),  "24_25",   "56_65", Fraction(4, 100),  Fraction(618, 1000)),
+    (Fraction(8, 25),  Fraction(9, 25),  "24_25",   "56_65", Fraction(12, 100), Fraction(612, 1000)),
+    (Fraction(9, 25),  Fraction(10, 25), "24_25",   "56_65", Fraction(20, 100), Fraction(607, 1000)),
+    (Fraction(4, 10),  Fraction(5, 10),  "260_269", "56_65", Fraction(28, 100), Fraction(599, 1000)),
+    (Fraction(5, 10),  Fraction(6, 10),  "24_25",   "56_65", Fraction(34, 100), Fraction(595, 1000)),
+    (Fraction(6, 10),  Fraction(7, 10),  "35_37",   "56_65", Fraction(37, 100), Fraction(594, 1000)),
+    (Fraction(7, 10),  Fraction(8, 10),  "35_37",   "56_65", Fraction(38, 100), Fraction(590, 1000)),
+    (Fraction(8, 10),  Fraction(9, 10),  "12_13",   "56_65", Fraction(39, 100), Fraction(589, 1000)),
+    (Fraction(9, 10),  Fraction(10, 10), "12_13",   "56_65", Fraction(40, 100), Fraction(588, 1000)),
 ]
 
 
@@ -640,33 +653,37 @@ def verify_all():
         if not ok:
             failures.append(("BENCH", Delta, dm, alpha, margin))
 
-    print("=== 2. Certifying Continuous Unconditional (d=4/5) Curve Across ALL Delta in [0, 1] ===", flush=True)
+    print("=== 2. Certifying 16 Continuous Unconditional (d=4/5) Slabs Strictly Beating 2/(3+Delta) Across ALL Delta in [0, 1] ===", flush=True)
     for idx, (d0, d1, cxy_k, cz_k, lam, alpha) in enumerate(CONTINUOUS_SLABS_45):
         if idx > 0:
             assert d0 == CONTINUOUS_SLABS_45[idx - 1][1]
+        barrier_hi = Fraction(2, 1) / (3 + d0)
+        assert alpha > barrier_hi, f"Slab [{d0},{d1}] alpha={alpha} does not beat 2/(3+d0)={barrier_hi}"
         cxy, scxy = PYTH[cxy_k]
         cz, scz = PYTH[cz_k]
         ok, margin, nbox, bad = certify_slab(d0, d1, cxy, scxy, cz, scz, lam, Fraction(4, 5), alpha, precomp)
         status = "PASS" if ok else f"FAIL at {bad}"
-        print(f"[{status}] Slab [{d0}, {d1}] d=4/5 alpha>={alpha} | boxes={nbox} margin={margin}", flush=True)
+        print(f"[{status}] Slab [{d0}, {d1}] d=4/5 alpha>={alpha} > 2/(3+d0)={barrier_hi} | boxes={nbox} margin={margin}", flush=True)
         if not ok:
             failures.append(("SLAB45", d0, d1, alpha, margin))
     assert CONTINUOUS_SLABS_45[0][0] == 0 and CONTINUOUS_SLABS_45[-1][1] == 1
 
-    print("=== 3. Certifying Continuous Full-Polytope (d=1) Curve Across ALL Delta in [0, 1] ===", flush=True)
+    print("=== 3. Certifying 16 Continuous Conditional Full-Polytope (d=1) Slabs Across ALL Delta in [0, 1] ===", flush=True)
     for idx, (d0, d1, cxy_k, cz_k, lam, alpha) in enumerate(CONTINUOUS_SLABS_10):
         if idx > 0:
             assert d0 == CONTINUOUS_SLABS_10[idx - 1][1]
+        barrier_hi = Fraction(2, 1) / (3 + d0)
+        assert alpha > barrier_hi, f"Slab [{d0},{d1}] alpha={alpha} does not beat 2/(3+d0)={barrier_hi}"
         cxy, scxy = PYTH[cxy_k]
         cz, scz = PYTH[cz_k]
         ok, margin, nbox, bad = certify_slab(d0, d1, cxy, scxy, cz, scz, lam, Fraction(1, 1), alpha, precomp)
         status = "PASS" if ok else f"FAIL at {bad}"
-        print(f"[{status}] Slab [{d0}, {d1}] d=1 alpha>={alpha} | boxes={nbox} margin={margin}", flush=True)
+        print(f"[{status}] Slab [{d0}, {d1}] d=1 alpha>={alpha} > 2/(3+d0)={barrier_hi} | boxes={nbox} margin={margin}", flush=True)
         if not ok:
             failures.append(("SLAB10", d0, d1, alpha, margin))
     assert CONTINUOUS_SLABS_10[0][0] == 0 and CONTINUOUS_SLABS_10[-1][1] == 1
     assert not failures, f"Failed certificates: {failures}"
-    print("ALL_30_ZERO_FLOAT_CERTIFICATES_PASS", flush=True)
+    print("ALL_42_ZERO_FLOAT_CERTIFICATES_PASS", flush=True)
 
 
 if __name__ == "__main__":
